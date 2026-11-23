@@ -1285,6 +1285,65 @@ ggsave(
   dpi = 300
 )
 
+car_cover_rows <- subset(figure_rows, pair_id == "car_cover")
+car_cover_spans <- subset(sale_spans, pair_id == "car_cover")
+car_cover_plot <- ggplot() +
+  geom_rect(
+    data = car_cover_spans,
+    aes(xmin = xmin, xmax = xmax, ymin = -Inf, ymax = Inf),
+    inherit.aes = FALSE,
+    fill = "#F2D58A",
+    alpha = 0.35
+  ) +
+  geom_line(
+    data = car_cover_rows,
+    aes(x = plot_date, y = price, color = brand, group = brand),
+    linewidth = 1
+  ) +
+  geom_point(
+    data = car_cover_rows,
+    aes(x = plot_date, y = price, color = brand),
+    size = 1.8
+  ) +
+  scale_color_manual(
+    values = c("Amazon Basics" = "#0072B2", "Twin" = "#D55E00")
+  ) +
+  scale_x_datetime(
+    date_breaks = "2 weeks",
+    date_labels = "%b %d",
+    expand = expansion(mult = c(0.01, 0.02))
+  ) +
+  scale_y_continuous(
+    labels = scales::label_dollar(prefix = "$", accuracy = 1)
+  ) +
+  labs(
+    title = "Amazon Basics reprices: car cover",
+    subtitle = "Daily listed prices for one matched product pair; sale days are shaded in gold.",
+    x = NULL,
+    y = "Observed price (CAD)",
+    color = NULL,
+    caption = paste(
+      "One final observation per product per day. Gold marks days when either listing was flagged on sale.",
+      "This individual pair illustrates a price path; it does not establish an average pattern.",
+      sep = "\n"
+    )
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    legend.position = "top",
+    panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold", size = 18),
+    plot.caption = element_text(hjust = 0, color = "grey35")
+  )
+
+ggsave(
+  file.path(output_dir, "car_cover_repricing.png"),
+  plot = car_cover_plot,
+  width = 10,
+  height = 5.8,
+  dpi = 300
+)
+
 # ============ PILLAR 3: STRATEGIC INTERACTION & LEADER-FOLLOWER DYNAMICS ============
 library(tidyverse)
 library(fixest)

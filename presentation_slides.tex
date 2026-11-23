@@ -1,0 +1,330 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,tabularx}
+\usepackage{hyperref}
+
+\definecolor{Ink}{HTML}{172B4D}
+\definecolor{Teal}{HTML}{087E8B}
+\definecolor{Pale}{HTML}{EAF3F4}
+\definecolor{Muted}{HTML}{58677C}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=Ink,bg=white}
+\setbeamercolor{title}{fg=Ink}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\huge,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace{0.25em}\insertframetitle\par\vspace{0.12em}{\color{Teal}\rule{\linewidth}{0.8pt}}}
+\setbeamertemplate{footline}{\hfill{\color{Muted}\scriptsize Amazon Basics pricing project\hspace{1em}\insertframenumber/\inserttotalframenumber\hspace{1.2em}}\vspace{0.6em}}
+\hypersetup{colorlinks=true,linkcolor=Teal,urlcolor=Teal}
+
+\newcommand{\key}[1]{{\color{Teal}\bfseries #1}}
+\newcommand{\smallnote}[1]{{\scriptsize\color{Muted}#1}}
+\newcommand{\slot}[1]{\begin{center}\fcolorbox{Teal}{Pale}{\parbox[c][1.05cm][c]{0.88\linewidth}{\centering\small\color{Muted}#1}}\end{center}}
+
+\title{Our Project: Amazon Basics vs. Non-branded Alternatives}
+\subtitle{Preliminary pricing patterns and regression checks}
+\author{Ava Beck-Leone and Donghee (Tony) Kim}
+\date{\textit{[Presentation date]}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace{0.75cm}
+  {\color{Teal}\small Preliminary Findings}\par
+  \vspace{0.45cm}
+  {\usebeamerfont{title}\color{Ink}Amazon Basics vs.\\Non-branded Alternatives}\par
+  \vspace{0.3cm}
+  
+  \vspace{0.8cm}
+  \begin{minipage}{0.82\linewidth}
+    \vspace{0.12cm}
+    \normalsize How do Amazon Basics and third-party products differ in the frequency and magnitude of price adjustments?\par
+  \end{minipage}
+  \vfill
+  \smallnote{Ava Beck-Leone and Donghee (Tony) Kim \hfill [December 1st]}
+\end{frame}
+
+\begin{frame}{Project overview}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+      \key{Research question}\par
+      \vspace{0.1cm}
+      How do Amazon Basics and third-party non-branded alternatives differ in price levels, repricing frequency, and the size and direction of price adjustments?
+      \vspace{0.35cm}
+
+      \key{Products}\par
+      \vspace{0.1cm}
+      \begin{itemize}
+          \item \textbf{21 closely matched product pairs} across \textbf{7 categories}, matched on specifications and key features.
+
+      \end{itemize}
+      
+    \column{0.49\textwidth}
+      \key{Data collected}\par
+      \vspace{0.1cm}
+      \begin{itemize}\setlength{\itemsep}{0.22em}
+        \item Bi-hourly snapshots including sale and regular prices, item status, and prime exclusive indicator.
+        \item Consistent location, account status, and collection times to improve comparability.
+        \item Screenshots for error handling and testing
+        \item Data collection from Sept. 29th to Nov. 15th, continuing collection for additional testing
+      \end{itemize}
+  \end{columns}
+  \vfill
+\end{frame}
+
+
+\begin{frame}{Empirical strategy and measures}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+      \key{Measure price paths}\par\vspace{0.12cm}
+      \begin{align*}
+        \Delta \ln P_{it} &= \ln P_{it}-\ln P_{i,t-1}\\[-2pt]
+        F_i &= \frac{\text{days with a price change}}{\text{observed days}}\\[-2pt]
+        A_i &= \operatorname{Average}(|\Delta\ln P_{it}|\mid \Delta\ln P_{it}\ne0)
+      \end{align*}
+      \small Frequency, magnitude, and direction of changes summarize repricing.
+    \column{0.49\textwidth}
+      \key{Test competitive response}\par\vspace{0.12cm}
+      \small
+      \[
+        \begin{aligned}
+          \Delta\ln(P_{AB,it}) &= \alpha_i+\gamma_t\\[-2pt]
+          &\quad+\sum_{k=0}^{K}\beta_k\Delta\ln(P_{3P,i,t-k})+\epsilon_{it}
+        \end{aligned}
+      \]
+      \normalsize
+      \small Compare Basics price changes with current and lagged third-party changes, accounting for product and time effects.
+      \vspace{0.18cm}
+
+   
+  \end{columns}
+  \vspace{0.12cm}
+  
+\end{frame}
+
+
+
+\begin{frame}[plain]
+  \vfill
+  \centering
+ 
+  \vspace{0.55cm}
+  {\usebeamerfont{title}\color{Ink}Preliminary Findings}\par
+  \vspace{0.35cm}
+  {\color{Teal}\rule{0.42\linewidth}{0.9pt}}
+  \vfill
+\end{frame}
+
+
+
+\begin{frame}{Figure 1: Amazon Basics has lower median prices in 5 of 7 categories}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.61\textwidth}
+      \centering
+      \includegraphics[
+        width=\linewidth,
+        height=0.68\textheight,
+        keepaspectratio,
+        trim=0bp 0bp 0bp 130bp,
+        clip
+      ]{analysis_output/baseline_price_gaps.png}
+
+    \column{0.35\textwidth}
+      \footnotesize
+      \key{What stands out}\par
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item Electronics is near parity: Basics is 0.5\% cheaper (6 pairs).
+        \item Grocery's Basics median is 53.9\% lower, based on one pair.
+        \item Home, garden, pets, and tools: Basics is 33.6\% higher (5 pairs).
+        \item Category medians are descriptive; overall paired estimates are not significant.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}{Hypothesis 1: Price positioning}
+  \key{Hypothesis}\par
+  Amazon Basics has a different regular-price level from matched third-party products.
+
+  \vspace{0.18cm}
+  
+  \key{Conclusion}\par
+  The Basics estimates are statistically insignificant in both baseline models:
+  0.0319 (SE 0.0817, $N=42$) and $-0.0093$ (SE 0.0643, $N=17{,}707$).
+  The current results show no detectable average price difference.
+\end{frame}
+
+\begin{frame}{Figure 2: Promotional episodes by category}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.61\textwidth}
+      \centering
+      \includegraphics[
+        width=\linewidth,
+        height=0.68\textheight,
+        keepaspectratio,
+        trim=0bp 0bp 0bp 130bp,
+        clip
+      ]{analysis_output/promotional_episodes.png}
+
+    \column{0.35\textwidth}
+      \footnotesize
+      \key{What stands out}\par
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item Basics has more episodes in electronics, toys/baby, and automotive.
+        \item Twins lead in grocery, sports, and home; clothing has no Basics episode.
+        \item The overall episodes estimate is not significant ($\beta=-0.032$, SE $=0.277$).
+        \item Values are category averages per 30 observed days.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+\begin{frame}{Figure 2.1: Promotional depth by category}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.61\textwidth}
+      \centering
+      \includegraphics[
+        width=\linewidth,
+        height=0.68\textheight,
+        keepaspectratio,
+        trim=0bp 0bp 0bp 130bp,
+        clip
+      ]{analysis_output/promotional_depth.png}
+
+    \column{0.35\textwidth}
+      \footnotesize
+      \key{What stands out}\par
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item Basics cuts are deeper in electronics (19.5\% vs. 12.3\%), automotive (27.8\% vs. 16.2\%), and home (14.8\% vs. 11.9\%).
+        \item Twin cuts are deeper in grocery, toys/baby, and sports.
+        \item No Basics sales were observed in clothing. The overall depth estimate is not significant.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Figure 2.2: Promotional frequency by category}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.61\textwidth}
+      \centering
+      \includegraphics[
+        width=\linewidth,
+        height=0.68\textheight,
+        keepaspectratio,
+        trim=0bp 0bp 0bp 130bp,
+        clip
+      ]{analysis_output/promotional_frequency.png}
+
+    \column{0.35\textwidth}
+      \footnotesize
+      \key{What stands out}\par
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item Twins are on sale more often in 5 of 7 categories; Basics leads only in electronics (+12 pp) and automotive (+14.6 pp).
+        \item Largest gap: grocery, 61.4\% of twin days vs. 12.0\% of Basics days (one pair).
+        \item No Basics sale days were observed in clothing. The overall frequency estimate is not significant.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hypothesis 2: Discounting and repricing}
+  \key{Hypothesis}\par
+  Amazon Basics makes price reductions more frequently or by larger amounts.
+
+  \vspace{0.18cm}
+
+
+  \key{Conclusion}\par
+  The current regressions do not clearly support this hypothesis. Two lag-2
+  terms are only marginally significant at the 10\% level; most reported terms
+  are insignificant. The output does not define the response variable or the
+  increase/cut coding, so these estimates cannot yet be interpreted as evidence
+  of more aggressive discounting.
+  \begin{itemize}
+      \item Our regression results show evidence directly contradicting this hypothesis: Amazon Basics items have a estimated 77\% lower price change rate than their 3P twins
+      \item Key Takeaway: Amazon may follow a less reactive pricing system
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Figure 3.1: Time-to-response survival curves}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.61\textwidth}
+      \centering
+      \includegraphics[
+        width=\linewidth,
+        height=0.68\textheight,
+        keepaspectratio,
+        trim=0bp 0bp 0bp 38bp,
+        clip
+      ]{analysis_output/strategic_response_survival.png}
+
+    \column{0.35\textwidth}
+      \footnotesize
+      \key{What stands out}\par
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item By day 7, roughly one-third of each group has responded; the confidence bands overlap.
+        \item The Cox model finds no significant predictors ($N=181$, 59 events).
+        \item This timing comparison does not establish that one side causes the other's price changes.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+\begin{frame}{Figure 3.2: Amazon Basics reprices: car cover}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.61\textwidth}
+      \centering
+      \includegraphics[
+        width=\linewidth,
+        height=0.68\textheight,
+        keepaspectratio,
+        trim=0bp 0bp 0bp 50bp,
+        clip
+      ]{analysis_output/car_cover_repricing.png}
+
+    \column{0.35\textwidth}
+      \footnotesize
+      \key{What stands out}\par
+      \begin{itemize}\setlength{\itemsep}{0.35em}
+        \item Basics rises from about \$50 to \$97 and remains near that level.
+        \item The twin stays near \$66 until a sharp increase in late October.
+        \item One pair illustrates different price paths; it is not average or causal evidence.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+\begin{frame}{Hypothesis 3: Competitive response}
+  \key{Hypothesis}\par
+  Amazon Basics responds more strongly to third-party price changes, especially
+  with downward adjustments.
+
+
+
+  \key{Conclusion}\par
+  The current results provide no robust evidence of a stronger Basics response.
+  The Cox model finds no significant predictors ($N=181$, 59 events); the
+  response model's two marginal lag-2 estimates need the variable definitions
+  confirmed before they can be interpreted.
+\end{frame}
+
+
+
+\begin{frame}{Overall contributions and Conclusions}
+  \begin{itemize}\setlength{\itemsep}{0.36em}
+    \item The project adds product-level evidence on how Amazon's private label competes with close third-party substitutes through pricing and repricing.
+    \item Graphs can show the underlying price paths and distributions more clearly than the mostly insignificant regressions.
+    \item Treat the current results as descriptive associations; they do not establish causal effects.
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Next Steps \& Potential Changes}
+\begin{itemize}
+    
+    \item\key{Further Examine Repricing:} Separate price increases from price reductions, Compare the magnitude of price changes, Examine whether Amazon Basics maintains prices for longer
+    \item\key{Investigate Unexpected Findings:} Explore why Amazon Basics reprices less frequently, Examine differences in .99 price-ending strategies, Consider whether price stability is a competitive strategy
+    \item\key{Reassess Hypotheses} Evaluate Hypothesis 2 in light of contrary evidence, Distinguish unsupported hypotheses from findings opposite to predictions, Refine the project's overall interpretation
+\end{itemize}
+ 
+\end{frame}
+
+\end{document}
