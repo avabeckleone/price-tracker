@@ -142,7 +142,6 @@
         \item Electronics is near parity: Basics is 0.5\% cheaper (6 pairs).
         \item Grocery's Basics median is 53.9\% lower, based on one pair.
         \item Home, garden, pets, and tools: Basics is 33.6\% higher (5 pairs).
-        \item Category medians are descriptive; overall paired estimates are not significant.
       \end{itemize}
   \end{columns}
 \end{frame}
@@ -158,9 +157,13 @@
   The Basics estimates are statistically insignificant in both baseline models:
   0.0319 (SE 0.0817, $N=42$) and $-0.0093$ (SE 0.0643, $N=17{,}707$).
   The current results show no detectable average price difference.
+
+  \vspace{0.18cm}
+  \key{Possible economic explanation}\par
+  If buyers view Basics and its matched twins as close substitutes, demand may be price-sensitive: a Basics premium could shift purchases to the twin. Price parity may therefore support value positioning. 
 \end{frame}
 
-\begin{frame}{Figure 2: Promotional episodes by category}
+\begin{frame}{Figure 2.1: Promotional episodes by category}
   \begin{columns}[c,onlytextwidth]
     \column{0.61\textwidth}
       \centering
@@ -183,7 +186,7 @@
       \end{itemize}
   \end{columns}
 \end{frame}
-\begin{frame}{Figure 2.1: Promotional depth by category}
+\begin{frame}{Figure 2.2: Promotional depth by category}
   \begin{columns}[c,onlytextwidth]
     \column{0.61\textwidth}
       \centering
@@ -201,12 +204,11 @@
       \begin{itemize}\setlength{\itemsep}{0.35em}
         \item Basics cuts are deeper in electronics (19.5\% vs. 12.3\%), automotive (27.8\% vs. 16.2\%), and home (14.8\% vs. 11.9\%).
         \item Twin cuts are deeper in grocery, toys/baby, and sports.
-        \item No Basics sales were observed in clothing. The overall depth estimate is not significant.
       \end{itemize}
   \end{columns}
 \end{frame}
 
-\begin{frame}{Figure 2.2: Promotional frequency by category}
+\begin{frame}{Figure 2.3: Promotional frequency by category}
   \begin{columns}[c,onlytextwidth]
     \column{0.61\textwidth}
       \centering
@@ -224,7 +226,6 @@
       \begin{itemize}\setlength{\itemsep}{0.35em}
         \item Twins are on sale more often in 5 of 7 categories; Basics leads only in electronics (+12 pp) and automotive (+14.6 pp).
         \item Largest gap: grocery, 61.4\% of twin days vs. 12.0\% of Basics days (one pair).
-        \item No Basics sale days were observed in clothing. The overall frequency estimate is not significant.
       \end{itemize}
   \end{columns}
 \end{frame}
@@ -237,15 +238,11 @@
 
 
   \key{Conclusion}\par
-  The current regressions do not clearly support this hypothesis. Two lag-2
-  terms are only marginally significant at the 10\% level; most reported terms
-  are insignificant. The output does not define the response variable or the
-  increase/cut coding, so these estimates cannot yet be interpreted as evidence
-  of more aggressive discounting.
-  \begin{itemize}
-      \item Our regression results show evidence directly contradicting this hypothesis: Amazon Basics items have a estimated 77\% lower price change rate than their 3P twins
-      \item Key Takeaway: Amazon may follow a less reactive pricing system
-  \end{itemize}
+  Basics' detected price-change rate is about 77\% lower than its matched twin's, contrary to the prediction of more frequent repricing. Promotional-depth patterns vary by category.
+
+  \vspace{0.18cm}
+  \key{Possible economic explanations}\par
+  Price-adjustment costs, stable retail price policies, or inventory and margin targets may make frequent changes less valuable for Basics. Third-party sellers may face different competitive pressures or use repricing tools.
 \end{frame}
 
 \begin{frame}{Figure 3.1: Time-to-response survival curves}
@@ -266,7 +263,6 @@
       \begin{itemize}\setlength{\itemsep}{0.35em}
         \item By day 7, roughly one-third of each group has responded; the confidence bands overlap.
         \item The Cox model finds no significant predictors ($N=181$, 59 events).
-        \item This timing comparison does not establish that one side causes the other's price changes.
       \end{itemize}
   \end{columns}
 \end{frame}
@@ -288,7 +284,6 @@
       \begin{itemize}\setlength{\itemsep}{0.35em}
         \item Basics rises from about \$50 to \$97 and remains near that level.
         \item The twin stays near \$66 until a sharp increase in late October.
-        \item One pair illustrates different price paths; it is not average or causal evidence.
       \end{itemize}
   \end{columns}
 \end{frame}
@@ -301,18 +296,57 @@
 
   \key{Conclusion}\par
   The current results provide no robust evidence of a stronger Basics response.
-  The Cox model finds no significant predictors ($N=181$, 59 events); the
-  response model's two marginal lag-2 estimates need the variable definitions
-  confirmed before they can be interpreted.
+  The overall lag-response profiles are not clearly different, although the combined increase-versus-cut profiles differ. The Cox model finds no significant predictors ($N=181$, 59 events).
+
+  \vspace{0.18cm}
+  \key{Possible economic explanations}\par
+  Matched products may be imperfect substitutes, so cross-price responses can differ across pairs. Price cuts trade margin for sales volume, while price increases risk losing share.
 \end{frame}
 
+\begin{frame}{Pricing signatures: .99 endings by category}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.64\textwidth}
+      \centering
+      \scriptsize
+      \setlength{\tabcolsep}{3pt}
+      \renewcommand{\arraystretch}{1.22}
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r r r r@{}}
+        \toprule
+        Category & Pairs & \shortstack{3P Twin\\ .99} &
+        \shortstack{Basics\\ .99} & \shortstack{Basics--Twin\\(pp)} \\
+        \midrule
+        Electronics, computers \& office & 2 & 33.3\% & 16.7\% & -16.7 \\
+        Grocery \& Whole foods market & 1 & 25.0\% & 0.0\% & -25.0 \\
+        Toys, kids, baby, \& STEM & 1 & 0.0\% & 0.0\% & 0.0 \\
+        Clothing, shoes, \& jewellery & 1 & 0.0\% & 0.0\% & 0.0 \\
+        Sports \& outdoors & 2 & 4.5\% & 0.0\% & -4.5 \\
+        Automotive \& Industrial & 3 & 29.5\% & 0.0\% & -29.5 \\
+        Home, garden, pets, \& tools & 3 & 70.8\% & 25.0\% & -45.8 \\
+        \bottomrule
+      \end{tabularx}
+      \vspace{0.15cm}
 
+      \smallnote{Eligible pairs have changes for both products; gap = Basics minus Twin.}
+
+    \column{0.33\textwidth}
+      \footnotesize
+      \key{What stands out}\par
+      \begin{itemize}\setlength{\itemsep}{0.45em}
+        \item Across 13 eligible pairs, Basics' .99 share is 22.6 percentage points lower ($p=.016$).
+        \item Twins have higher category averages in 5 of 7 categories; 2 tie. Each category has only 1--3 pairs.
+      \end{itemize}
+
+  \end{columns}
+\end{frame}
 
 \begin{frame}{Overall contributions and Conclusions}
-  \begin{itemize}\setlength{\itemsep}{0.36em}
-    \item The project adds product-level evidence on how Amazon's private label competes with close third-party substitutes through pricing and repricing.
-    \item Graphs can show the underlying price paths and distributions more clearly than the mostly insignificant regressions.
-    \item Treat the current results as descriptive associations; they do not establish causal effects.
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{0.3em}
+    \item \textbf{Price positioning:} No clear average baseline-price advantage emerges; the association between Basics' relative price advantage and the twin's sale frequency is positive but uncertain.
+    \item \textbf{Repricing frequency:} Basics' detected price-change rate is about 77\% lower than its matched twin's, indicating greater observed price stability.
+    \item \textbf{Price endings:} In eligible matched pairs, Basics' .99 share is 22.6 percentage points lower.
+    \item \textbf{Competitive response:} Overall lag-response profiles are not clearly different, but increase-versus-cut profiles differ jointly.
+    \item \textbf{Contributions:} The project adds product-level evidence on how Amazon’s private label competes with close third-party substitutes through pricing and repricing.
   \end{itemize}
 \end{frame}
 

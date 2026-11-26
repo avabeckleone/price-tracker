@@ -48,6 +48,7 @@ prices$unit_count[prices$pair_id %in% "baby_wipes" & prices$asin %in% "B07H4V7M4
 prices$unit_count[prices$pair_id %in% "baby_wipes" & prices$asin %in% "B0BL8RWHV2"] <- 960
 
 library(fixest)
+library(ggplot2)
 
 setFixest_notes(FALSE)
 
@@ -790,6 +791,52 @@ ending_share_direction <- if (unname(ending_share_coef["Estimate"]) < 0) {
 } else {
   "higher"
 }
+non_ending_share_estimate <- -unname(ending_share_coef["Estimate"])
+non_ending_share_direction <- if (non_ending_share_estimate < 0) {
+  "lower"
+} else {
+  "higher"
+}
+ending_loo_results <- do.call(
+  rbind,
+  lapply(eligible_ending_pairs, function(omitted_pair) {
+    loo_data <- subset(
+      mechanism_ending_items,
+      pair_id != omitted_pair
+    )
+    loo_model <- feols(
+      ending_99_share ~ is_basics | pair_id,
+      data = loo_data,
+      cluster = ~pair_id
+    )
+    loo_coef <- coeftable(loo_model)["is_basics", ]
+    data.frame(
+      omitted_pair_id = as.character(omitted_pair),
+      omitted_pair = unname(pair_labels[as.character(omitted_pair)]),
+      estimate_pp = 100 * unname(loo_coef["Estimate"]),
+      p_value = unname(loo_coef["Pr(>|t|)"]),
+      stringsAsFactors = FALSE
+    )
+  })
+)
+if (anyNA(ending_loo_results$omitted_pair)) {
+  stop("The .99 sensitivity report is missing a display label for one or more pairs.")
+}
+ending_loo_results <- ending_loo_results[
+  order(ending_loo_results$omitted_pair),
+]
+ending_loo_flashlight <- ending_loo_results[
+  ending_loo_results$omitted_pair_id == "flashlight",
+]
+ending_loo_table_lines <- c(
+  sprintf("%-30s %12s %10s", "Omitted pair", "Gap (pp)", "p-value"),
+  sprintf(
+    "%-30s %12.1f %10.3f",
+    ending_loo_results$omitted_pair,
+    ending_loo_results$estimate_pp,
+    ending_loo_results$p_value
+  )
+)
 writeLines(
   c(
     capture.output(print(mechanism_model_table)),
@@ -819,10 +866,60 @@ writeLines(
       sum(ending_share_discordant < 0),
       ending_share_sign_test$p.value
     ),
+    sprintf(
+      "Equivalent complement: Amazon Basics' non-.99 share is %.1f percentage points %s than its twin's (clustered p = %.3f).",
+      abs(100 * non_ending_share_estimate),
+      non_ending_share_direction,
+      unname(ending_share_coef["Pr(>|t|)"])
+    ),
+    sprintf(
+      "Complementary sign check: of %d non-tied pairs, %d favored Amazon Basics and %d favored the twin on non-.99 endings (p = %.4f).",
+      length(ending_share_discordant),
+      sum(ending_share_differences < 0),
+      sum(ending_share_differences > 0),
+      ending_share_sign_test$p.value
+    ),
     "The .99 model gives each product equal weight and is restricted to pairs with at least one detected price change for both products.",
+    "The non-.99 result is the exact complement of the .99 result, not an independent test.",
+    sprintf(
+      "Leave-one-pair-out: Basics' .99 share remained lower in %d of %d omissions; p < .05 in %d of %d omissions.",
+      sum(ending_loo_results$estimate_pp < 0),
+      nrow(ending_loo_results),
+      sum(ending_loo_results$p_value < 0.05),
+      nrow(ending_loo_results)
+    ),
     "Both models use pair fixed effects and standard errors clustered by pair. Results are exploratory and are not adjusted for testing multiple patterns."
   ),
   file.path(output_dir, "mechanism_regression.txt")
+)
+
+writeLines(
+  c(
+    "Leave-one-pair-out sensitivity: .99 ending share",
+    "",
+    ending_loo_table_lines,
+    "",
+    sprintf(
+      "Across omissions, the Amazon Basics minus twin estimate ranged from %.1f to %.1f percentage points.",
+      min(ending_loo_results$estimate_pp),
+      max(ending_loo_results$estimate_pp)
+    ),
+    sprintf(
+      "The estimate remained negative in %d of %d omissions; p < .05 in %d of %d omissions.",
+      sum(ending_loo_results$estimate_pp < 0),
+      nrow(ending_loo_results),
+      sum(ending_loo_results$p_value < 0.05),
+      nrow(ending_loo_results)
+    ),
+    sprintf(
+      "Omitting the flashlight pair: estimate = %.1f percentage points (p = %.3f).",
+      ending_loo_flashlight$estimate_pp,
+      ending_loo_flashlight$p_value
+    ),
+    "Each estimate reruns the same pair-fixed-effects OLS with standard errors clustered by pair, dropping one matched pair.",
+    "These are sensitivity checks, not independent replications; category-specific sample sizes remain small."
+  ),
+  file.path(output_dir, "mechanism_99_sensitivity.txt")
 )
 
 writeLines(
@@ -844,12 +941,115 @@ writeLines(
       mechanism_brand_summary$detected_price_changes[2],
       mechanism_brand_summary$endings_99_pct[2]
     ),
+    sprintf(
+      "Prices not ending in .99: 3P Twin %d/%d (%.1f%%); Amazon Basics %d/%d (%.1f%%).",
+      mechanism_brand_summary$detected_price_changes[1] -
+        mechanism_brand_summary$endings_99[1],
+      mechanism_brand_summary$detected_price_changes[1],
+      100 - mechanism_brand_summary$endings_99_pct[1],
+      mechanism_brand_summary$detected_price_changes[2] -
+        mechanism_brand_summary$endings_99[2],
+      mechanism_brand_summary$detected_price_changes[2],
+      100 - mechanism_brand_summary$endings_99_pct[2]
+    ),
     "Change times are first-detection timestamps; actual changes happened between scrapes.",
     "Timestamps are interpreted as Ontario Eastern Time (America/Toronto; EST/EDT as applicable).",
     "The pooled .99-ending share weights each detected change equally, so products with more changes contribute more.",
+    "Of Amazon Basics' 23 .99-ending changes, 21 came from the flashlight pair; interpret pooled shares cautiously.",
     "These comparisons are descriptive and cannot establish that pricing was algorithmic."
   ),
   file.path(output_dir, "mechanism_pricing_summary.txt")
+)
+
+ending_category_items <- mechanism_ending_items
+ending_category_items$category <- unname(
+  pair_categories[as.character(ending_category_items$pair_id)]
+)
+if (anyNA(ending_category_items$category)) {
+  stop("The .99 category summary is missing a category for one or more pairs.")
+}
+ending_category_wide <- reshape(
+  ending_category_items[
+    , c("pair_id", "category", "is_basics", "ending_99_share")
+  ],
+  idvar = c("pair_id", "category"),
+  timevar = "is_basics",
+  direction = "wide"
+)
+ending_category_wide$gap_pp <- 100 * (
+  ending_category_wide$ending_99_share.1 -
+    ending_category_wide$ending_99_share.0
+)
+ending_category_summary <- aggregate(
+  cbind(
+    ending_99_share.0,
+    ending_99_share.1,
+    gap_pp
+  ) ~ category,
+  data = ending_category_wide,
+  FUN = mean
+)
+ending_category_counts <- as.data.frame(
+  table(factor(ending_category_wide$category, levels = category_order))
+)
+names(ending_category_counts) <- c("category", "matched_pairs")
+ending_category_summary <- merge(
+  ending_category_counts,
+  ending_category_summary,
+  by = "category",
+  all.x = TRUE,
+  sort = FALSE
+)
+ending_category_summary <- ending_category_summary[
+  match(category_order, ending_category_summary$category),
+]
+ending_category_table <- data.frame(
+  Category = ending_category_summary$category,
+  Pairs = ending_category_summary$matched_pairs,
+  Twin_99 = ifelse(
+    is.na(ending_category_summary$ending_99_share.0),
+    "NA",
+    sprintf("%.1f%%", 100 * ending_category_summary$ending_99_share.0)
+  ),
+  Basics_99 = ifelse(
+    is.na(ending_category_summary$ending_99_share.1),
+    "NA",
+    sprintf("%.1f%%", 100 * ending_category_summary$ending_99_share.1)
+  ),
+  Gap_pp = ifelse(
+    is.na(ending_category_summary$gap_pp),
+    "NA",
+    sprintf("%.1f", ending_category_summary$gap_pp)
+  ),
+  check.names = FALSE
+)
+ending_category_table_lines <- c(
+  sprintf("%-40s %5s %10s %10s %10s", "Category", "Pairs", "Twin .99", "Basics .99", "Gap pp"),
+  sprintf(
+    "%-40s %5d %10s %10s %10s",
+    ending_category_table$Category,
+    ending_category_table$Pairs,
+    ending_category_table$Twin_99,
+    ending_category_table$Basics_99,
+    ending_category_table$Gap_pp
+  )
+)
+writeLines(
+  c(
+    "Matched-pair .99 ending shares by product category",
+    "",
+    ending_category_table_lines,
+    "",
+    sprintf(
+      "Overall paired estimate: Amazon Basics' .99 share is %.1f percentage points %s than its twin's (p = %.3f).",
+      abs(100 * unname(ending_share_coef["Estimate"])),
+      ending_share_direction,
+      unname(ending_share_coef["Pr(>|t|)"])
+    ),
+    "Category shares are equal-weighted averages across matched pairs with at least one detected price change for each product.",
+    "Category pair counts are small; these breakdowns are descriptive and are not separate significance tests."
+  ),
+  file.path(output_dir, "mechanism_99_by_category.txt")
 )
 
 mean_or_na <- function(values) {
@@ -1149,8 +1349,6 @@ plot_promo_category_metric(
 )
 
 # Four product-level examples that make the pricing patterns visible.
-library(ggplot2)
-
 figure_pairs <- c(
   "diaper_pail_refills",
   "baby_wipes",
@@ -1424,8 +1622,21 @@ fml_resp <- as.formula(paste("y ~", paste(c(lag_terms, paste0(lag_terms, ":follo
                              "| role_id + day_str^follower_is_ab"))
 m_resp <- feols(fml_resp, data = stk, cluster = ~pair_id)
 response_table <- etable(m_resp, headers = c("Distributed Lag Response Model"))
+response_brand_test <- fixest::wald(m_resp, keep = "follower_is_ab")
 writeLines(
-  capture.output(print(response_table)),
+  c(
+    capture.output(print(response_table)),
+    "",
+    sprintf(
+      "Joint cross-brand response-profile test: F(%d, %d) = %.2f, p = %.3f.",
+      response_brand_test$df1,
+      response_brand_test$df2,
+      response_brand_test$stat,
+      response_brand_test$p
+    ),
+    "The null is that all six Amazon Basics-by-lag interactions are zero.",
+    "This compares observed price responses; it cannot establish whether pricing was automated."
+  ),
   file.path(output_dir, "strategic_response_regression.txt")
 )
 print(response_table)
@@ -1445,11 +1656,120 @@ fml_asym <- as.formula(paste("y ~",
   "| role_id + day_str^follower_is_ab"))
 m_asym <- feols(fml_asym, data = stk, cluster = ~pair_id)
 asymmetry_table <- etable(m_asym, headers = c("Price Increase vs. Cut Response"))
+asymmetry_brand_test <- fixest::wald(m_asym, keep = "follower_is_ab")
 writeLines(
-  capture.output(print(asymmetry_table)),
+  c(
+    capture.output(print(asymmetry_table)),
+    "",
+    sprintf(
+      "Joint cross-brand directional-response test: F(%d, %d) = %.2f, p = %.3g.",
+      asymmetry_brand_test$df1,
+      asymmetry_brand_test$df2,
+      asymmetry_brand_test$stat,
+      asymmetry_brand_test$p
+    ),
+    "The null is that all twelve Amazon Basics-by-lag interactions for price increases and cuts are zero.",
+    "This indicates different observed response profiles, not proof of algorithmic pricing."
+  ),
   file.path(output_dir, "strategic_asymmetry_regression.txt")
 )
 print(asymmetry_table)
+
+asymmetry_response_grid <- expand.grid(
+  lag = 0:K,
+  direction = c("Competitor price increase", "Competitor price cut"),
+  responding_brand = c("Amazon Basics", "3P Twin"),
+  KEEP.OUT.ATTRS = FALSE,
+  stringsAsFactors = FALSE
+)
+asymmetry_response_plot_data <- do.call(
+  rbind,
+  lapply(seq_len(nrow(asymmetry_response_grid)), function(i) {
+    point <- asymmetry_response_grid[i, ]
+    lag_prefix <- if (point$direction == "Competitor price increase") {
+      "xp_L"
+    } else {
+      "xn_L"
+    }
+    base_term <- paste0(lag_prefix, point$lag)
+    terms <- if (point$responding_brand == "Amazon Basics") {
+      c(base_term, paste0(base_term, ":follower_is_ab"))
+    } else {
+      base_term
+    }
+    weights <- rep(1, length(terms))
+    coefficients <- coef(m_asym)[terms]
+    covariance <- vcov(m_asym)[terms, terms, drop = FALSE]
+    estimate <- sum(weights * coefficients)
+    standard_error <- sqrt(drop(t(weights) %*% covariance %*% weights))
+    critical_value <- qt(
+      0.975,
+      fixest::degrees_freedom(m_asym, type = "t")
+    )
+    data.frame(
+      lag = point$lag,
+      direction = factor(
+        point$direction,
+        levels = c("Competitor price increase", "Competitor price cut")
+      ),
+      responding_brand = point$responding_brand,
+      estimate = estimate,
+      lower = estimate - critical_value * standard_error,
+      upper = estimate + critical_value * standard_error
+    )
+  })
+)
+response_position <- position_dodge(width = 0.18)
+response_comparison_plot <- ggplot(
+  asymmetry_response_plot_data,
+  aes(
+    x = lag,
+    y = estimate,
+    color = responding_brand,
+    group = responding_brand
+  )
+) +
+  geom_hline(yintercept = 0, color = "grey55", linetype = "dashed") +
+  geom_line(position = response_position, linewidth = 0.8) +
+  geom_point(position = response_position, size = 2) +
+  geom_errorbar(
+    aes(ymin = lower, ymax = upper),
+    position = response_position,
+    width = 0.12
+  ) +
+  facet_wrap(~direction, nrow = 1) +
+  scale_x_continuous(breaks = 0:K) +
+  scale_color_manual(
+    values = c("Amazon Basics" = "#0072B2", "3P Twin" = "#D55E00"),
+    name = "Responding product"
+  ) +
+  labs(
+    title = "Observed price responses after competitor price changes",
+    subtitle = "Lag 0 is the same day; lags 1–5 are the following days.",
+    x = "Days since competitor price change",
+    y = "Follower price response to a 1% competitor move (%)",
+    caption = stringr::str_wrap(sprintf(
+      paste(
+        "Points are lag-specific estimates; bars are 95%% CIs clustered by pair.",
+        "Cross-brand signed-response test p = %.3f; increase/cut profile test p = %.3g.",
+        "These associations do not establish automated pricing."
+      ),
+      response_brand_test$p,
+      asymmetry_brand_test$p
+    ), width = 115)
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    legend.position = "bottom",
+    plot.caption = element_text(hjust = 0)
+  )
+ggsave(
+  file.path(output_dir, "strategic_response_comparison.png"),
+  plot = response_comparison_plot,
+  width = 10,
+  height = 6,
+  dpi = 300
+)
 
 # ---- 3d. Response Time (Survival Analysis & Kaplan-Meier Curves) ----
 min_change <- 0.01 # 1% log price change threshold to trigger an event
