@@ -1,6 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795723115.2086 "/Users/tonykim/Desktop/Amazon/price-tracker/presentation_slides.tex" "presentation_slides.pdf" "presentation_slides" 1795723118.97291 0
-  "/Users/tonykim/Desktop/Amazon/price-tracker/presentation_slides.tex" 1795723114.43504 13726 ad630d740ab1fe73d485a257c260c9f2 ""
+["pdflatex"] 1795739289.17468 "presentation_slides.tex" "presentation_slides.pdf" "presentation_slides" 1795739293.61547 0
   "/Users/tonykim/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/Users/tonykim/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "/Users/tonykim/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -228,10 +227,10 @@
   "analysis_output/promotional_episodes.png" 1795710714.46223 147931 f61149b066c3be863a96595564edcc0e ""
   "analysis_output/promotional_frequency.png" 1795710714.35674 167203 251aeaca2cbe675e952bc12d80f4d57f ""
   "analysis_output/strategic_response_survival.png" 1795710719.44227 122891 67a0bfd9518e5bc3b9bd6bb9590ca75e ""
-  "presentation_slides.aux" 1795723118.81089 2496 4523eb6e5bd813815247b99136e2ddf8 "pdflatex"
-  "presentation_slides.nav" 1795723118.81214 1667 223530e0d280496bcaab89de82b2e7ab "pdflatex"
-  "presentation_slides.out" 1795723116.35156 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "presentation_slides.tex" 1795723114.43504 13726 ad630d740ab1fe73d485a257c260c9f2 ""
+  "presentation_slides.aux" 1795739293.461 2754 5815ccc49fee9dda9b809311c7de478a "pdflatex"
+  "presentation_slides.nav" 1795739293.46282 1853 3d3af853e0752fc75bf550a83110b9cc "pdflatex"
+  "presentation_slides.out" 1795739290.54284 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "presentation_slides.tex" 1795739279.43839 16517 e01276c22ae549264a034f6522b29fda ""
   (generated)
   "presentation_slides.aux"
   "presentation_slides.log"
