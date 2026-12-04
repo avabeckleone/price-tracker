@@ -79,33 +79,43 @@
 \end{frame}
 
 
-\begin{frame}{Empirical strategy and measures}
+\begin{frame}{Empirical measurements and tests}
+  \scriptsize
   \begin{columns}[T,onlytextwidth]
-    \column{0.47\textwidth}
-      \key{Measure price paths}\par\vspace{0.12cm}
-      \begin{align*}
-        \Delta \ln P_{it} &= \ln P_{it}-\ln P_{i,t-1}\\[-2pt]
-        F_i &= \frac{\text{days with a price change}}{\text{observed days}}\\[-2pt]
-        A_i &= \operatorname{Average}(|\Delta\ln P_{it}|\mid \Delta\ln P_{it}\ne0)
-      \end{align*}
-      \small Frequency, magnitude, and direction of changes summarize repricing.
     \column{0.49\textwidth}
-      \key{Test competitive response}\par\vspace{0.12cm}
-      \small
-      \[
-        \begin{aligned}
-          \Delta\ln(P_{AB,it}) &= \alpha_i+\gamma_t\\[-2pt]
-          &\quad+\sum_{k=0}^{K}\beta_k\Delta\ln(P_{3P,i,t-k})+\epsilon_{it}
-        \end{aligned}
-      \]
-      \normalsize
-      \small Compare Basics price changes with current and lagged third-party changes, accounting for product and time effects.
-      \vspace{0.18cm}
+      \key{Price level}\par\vspace{0.08cm}
+      \begin{itemize}\setlength{\itemsep}{0.04em}\setlength{\parsep}{0pt}
+        \item Unit-normalized median regular price by matched pair.
+        \item Pair fixed-effects linear model; pair and calendar-day FE sensitivity model.
+        \item Standard errors clustered by pair.
+      \end{itemize}
 
-   
+      \key{Promotions}\par\vspace{0.08cm}
+      \begin{itemize}\setlength{\itemsep}{0.04em}\setlength{\parsep}{0pt}
+        \item Linear probability and logit sale models.
+        \item Linear models for discount depth, overall and conditional on sale.
+        \item Poisson model of promotional episodes, with observed days as exposure.
+        \item Pair and day fixed effects throughout.
+      \end{itemize}
+
+    \column{0.47\textwidth}
+      \key{Repricing mechanisms}\par\vspace{0.08cm}
+      \begin{itemize}\setlength{\itemsep}{0.04em}\setlength{\parsep}{0pt}
+        \item Poisson count model for observed price changes.
+        \item Linear fixed-effects model for the share of changes ending in .99.
+        \item Paired exact sign test for pair-level .99 differences.
+      \end{itemize}
+
+      \key{Strategic response}\par\vspace{0.08cm}
+      \begin{itemize}\setlength{\itemsep}{0.04em}\setlength{\parsep}{0pt}
+        \item Five-day distributed-lag models for leader--follower price changes.
+        \item Separate increase and cut responses, with pair and day fixed effects.
+        \item Kaplan--Meier response curves and Cox model.
+        \item Event threshold: absolute daily change of at least 1\%; 7-day follow-up.
+      \end{itemize}
   \end{columns}
-  \vspace{0.12cm}
-  
+  \vspace{0.08cm}
+  {\footnotesize\color{Muted} Exploratory analyses; pair-clustered inference and no multiple-testing correction.}
 \end{frame}
 
 
