@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.29)  26 NOV 2026 19:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.29)  4 DEC 2026 16:28
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -24,7 +24,7 @@ Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \beamer@commentbox=\box55
 \beamer@modecount=\count281
 ) (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
-Package: iftex 2024/12/12 v1.0g TeX engine tests
+Package: iftex 2026/11/17 v1.0h TeX engine tests
 )
 \headdp=\dimen150
 \footheight=\dimen151
@@ -76,9 +76,9 @@ Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
 \beamer@paperwidth=\skip50
 \beamer@paperheight=\skip51
  (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
-Package: geometry 2026/03/07 v6.0 Page Geometry
+Package: geometry 2026/11/24 v6.3a Page Geometry
  (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
-Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+Package: ifvtex 2026/10/27 v1.7 ifvtex compatibility package
 )
 \Gm@cnth=\count302
 \Gm@cntv=\count303
@@ -281,7 +281,7 @@ Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
  (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 ) (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO)
  (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
@@ -295,9 +295,9 @@ Package: nameref 2026-11-03 v2.60 Cross-referencing by name of section
  (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 ) (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
-Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
  (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
-Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
 ))
 \c@section@level=\count323
 ) (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
@@ -607,7 +607,7 @@ LaTeX Font Info:    Trying to load font information for T1+lmss on input line 35
  (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/latex/lm/t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (/Users/tonykim/Library/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
-File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
+File: l3backend-pdftex.def 2026-11-16 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count364
 ) (./presentation_slides.aux)
 \openout1 = `presentation_slides.aux'.
@@ -883,15 +883,15 @@ Package rerunfilecheck Info: File `presentation_slides.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 21845 strings out of 469040
- 421843 string characters out of 5456256
- 805113 words of memory out of 5000000
- 50475 multiletter control sequences out of 15000+600000
+ 21916 strings out of 469040
+ 422833 string characters out of 5456256
+ 806145 words of memory out of 5000000
+ 50546 multiletter control sequences out of 15000+600000
  717861 words of font info for 101 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  101i,15n,107p,439b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi9.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmss10.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmss8.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmss9.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsso10.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsso8.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsso9.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy9.pfb></Users/tonykim/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on presentation_slides.pdf (18 pages, 921664 bytes).
+Output written on presentation_slides.pdf (18 pages, 1007157 bytes).
 PDF statistics:
  243 PDF objects out of 1000 (max. 8388607)
  162 compressed objects within 2 object streams
