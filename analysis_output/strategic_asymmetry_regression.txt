@@ -36,3 +36,7 @@ R2                                             0.09475
 Within R2                                      0.00932
 ---
 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Joint cross-brand directional-response test: F(12, 20) = 17.71, p = 4.43e-08.
+The null is that all twelve Amazon Basics-by-lag interactions for price increases and cuts are zero.
+This indicates different observed response profiles, not proof of algorithmic pricing.

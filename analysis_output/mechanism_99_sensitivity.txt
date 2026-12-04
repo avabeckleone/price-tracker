@@ -1,0 +1,22 @@
+Leave-one-pair-out sensitivity: .99 ending share
+
+Omitted pair                       Gap (pp)    p-value
+Car cover                             -24.0      0.017
+Car escape hammer                     -20.3      0.033
+Diaper pail refills                   -24.5      0.015
+Disposable paper plates               -22.4      0.026
+Fabric shaver                         -24.5      0.015
+Golf balls                            -24.5      0.015
+Industrial scraper blades             -21.7      0.029
+Insulated sport bottle                -23.7      0.019
+Keyboard + mouse combo                -21.7      0.029
+Microfiber cleaning cloths            -16.1      0.008
+Permanent markers                     -24.5      0.015
+Picture frames                        -23.4      0.021
+Tactical flashlight                   -22.4      0.026
+
+Across omissions, the Amazon Basics minus twin estimate ranged from -24.5 to -16.1 percentage points.
+The estimate remained negative in 13 of 13 omissions; p < .05 in 13 of 13 omissions.
+Omitting the flashlight pair: estimate = -22.4 percentage points (p = 0.026).
+Each estimate reruns the same pair-fixed-effects OLS with standard errors clustered by pair, dropping one matched pair.
+These are sensitivity checks, not independent replications; category-specific sample sizes remain small.

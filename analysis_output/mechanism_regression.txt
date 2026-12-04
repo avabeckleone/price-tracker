@@ -16,5 +16,9 @@ Price-change rate ratio (Amazon Basics / 3P Twin): 0.23 (95% CI 0.06 to 0.80; cl
 Price-change model uses 19 matched pairs after dropping pairs with no observed changes on either side.
 Among 13 pairs with price changes for both products, Amazon Basics' .99 share is 22.6 percentage points lower than its twin's (clustered p = 0.016).
 Paired exact sign check: of 9 non-tied pairs, 0 favored Amazon Basics and 9 favored the twin (p = 0.0039).
+Equivalent complement: Amazon Basics' non-.99 share is 22.6 percentage points higher than its twin's (clustered p = 0.016).
+Complementary sign check: of 9 non-tied pairs, 9 favored Amazon Basics and 0 favored the twin on non-.99 endings (p = 0.0039).
 The .99 model gives each product equal weight and is restricted to pairs with at least one detected price change for both products.
+The non-.99 result is the exact complement of the .99 result, not an independent test.
+Leave-one-pair-out: Basics' .99 share remained lower in 13 of 13 omissions; p < .05 in 13 of 13 omissions.
 Both models use pair fixed effects and standard errors clustered by pair. Results are exploratory and are not adjusted for testing multiple patterns.
