@@ -55,10 +55,42 @@ setFixest_notes(FALSE)
 output_dir <- "analysis_output"
 dir.create(output_dir, showWarnings = FALSE)
 
+# Matched-brand models require observations for both Amazon Basics and the twin.
+pair_rows <- !is.na(prices$pair_id) & !is.na(prices$is_basics)
+pair_roles <- split(prices$is_basics[pair_rows], prices$pair_id[pair_rows])
+complete_pairs <- names(pair_roles)[
+  vapply(pair_roles, function(roles) all(c(0, 1) %in% roles), logical(1))
+]
+all_pair_ids <- sort(unique(as.character(prices$pair_id[!is.na(prices$pair_id)])))
+incomplete_pairs <- setdiff(all_pair_ids, complete_pairs)
+if (!length(complete_pairs)) {
+  stop("No pair IDs have both Amazon Basics and matched-twin observations.")
+}
+analysis_prices <- subset(prices, pair_id %in% complete_pairs)
+analysis_dates <- as.Date(substr(prices$timestamp, 1, 10))
+writeLines(
+  c(
+    "Analysis dataset summary",
+    sprintf("Rows in cleaned input: %s", format(nrow(prices), big.mark = ",")),
+    sprintf(
+      "Observation period: %s through %s",
+      min(analysis_dates, na.rm = TRUE),
+      max(analysis_dates, na.rm = TRUE)
+    ),
+    sprintf("Pair IDs in cleaned input: %d", length(all_pair_ids)),
+    sprintf("Complete matched pairs used in models: %d", length(complete_pairs)),
+    sprintf(
+      "Incomplete pair IDs excluded from matched models: %s",
+      if (length(incomplete_pairs)) paste(incomplete_pairs, collapse = ", ") else "None"
+    )
+  ),
+  file.path(output_dir, "analysis_run_summary.txt")
+)
+
 # The CSV has no category column; pair_id identifies each matched product pair.
 # Use only rows with a valid positive baseline price and unit count.
 baseline_rows <- subset(
-  prices,
+  analysis_prices,
   !is.na(pair_id) &
     !is.na(unit_count) & unit_count > 0 &
     !is.na(baseline_price) & baseline_price > 0
@@ -86,7 +118,7 @@ panel_rows$time_bucket <- factor(substr(panel_rows$timestamp, 1, 10))
 # The strategic-interaction section expects a daily price panel with the same
 # variable names used elsewhere in this script.
 df <- subset(
-  prices,
+  analysis_prices,
   !is.na(pair_id) &
     !is.na(is_basics) &
     !is.na(price) &
@@ -151,7 +183,11 @@ pair_categories <- c(
   flashlight = "Home, garden, pets, & tools",
   picture_frames = "Home, garden, pets, & tools",
   spatulas = "Home, garden, pets, & tools",
-  trash_bags = "Home, garden, pets, & tools"
+  trash_bags = "Home, garden, pets, & tools",
+  necklaces = "Clothing, shoes, & jewellery",
+  shirts = "Clothing, shoes, & jewellery",
+  socks = "Clothing, shoes, & jewellery",
+  tweezers = "Beauty & Personal Care"
 )
 pair_labels <- c(
   aa_batteries = "AA batteries",
@@ -174,13 +210,18 @@ pair_labels <- c(
   staples = "Staples",
   tablet_stand = "Tablet stand",
   trash_bags = "Kitchen trash bags",
-  water_bottle = "Insulated sport bottle"
+  water_bottle = "Insulated sport bottle",
+  necklaces = "Chain necklaces",
+  shirts = "Women's 3/4-sleeve shirts",
+  socks = "Women's crew socks",
+  tweezers = "Eyebrow tweezers"
 )
 category_order <- c(
   "Electronics, computers & office",
   "Grocery & Whole foods market",
   "Toys, kids, baby, & STEM",
   "Clothing, shoes, & jewellery",
+  "Beauty & Personal Care",
   "Sports & outdoors",
   "Automotive & Industrial",
   "Home, garden, pets, & tools"
@@ -291,7 +332,7 @@ dev.off()
 
 # Promotional analysis uses columns that exist in prices_clean.csv.
 # A time bucket is a calendar day; sale episodes are starts of observed sale runs per ASIN.
-promo_rows <- subset(prices, !is.na(pair_id) & !is.na(is_on_sale))
+promo_rows <- subset(analysis_prices, !is.na(pair_id) & !is.na(is_on_sale))
 promo_rows$time_bucket <- factor(substr(promo_rows$timestamp, 1, 10))
 promo_rows <- promo_rows[order(promo_rows$asin, promo_rows$timestamp), ]
 promo_rows$episode_start <- 0L
@@ -594,6 +635,7 @@ story_category_labels <- c(
   "Toys, kids, baby, & STEM" = "Toys / kids / STEM",
   "Clothing, shoes, & jewellery" = "Clothing",
   "Sports & outdoors" = "Sports / outdoors",
+  "Beauty & Personal Care" = "Beauty / personal care",
   "Automotive & Industrial" = "Automotive / industrial",
   "Home, garden, pets, & tools" = "Home / garden / tools"
 )
@@ -659,7 +701,7 @@ dev.off()
 # Descriptive pricing-mechanism indicators from observed price changes.
 # Change times are first-detection timestamps; actual changes occur between scrapes.
 mechanism_rows <- subset(
-  prices,
+  analysis_prices,
   !is.na(pair_id) & !is.na(is_basics) &
     is.finite(price) & price > 0 & !is.na(timestamp)
 )
@@ -922,6 +964,12 @@ writeLines(
   file.path(output_dir, "mechanism_99_sensitivity.txt")
 )
 
+flashlight_basics_99 <- sum(
+  mechanism_changes$pair_id == "flashlight" &
+    mechanism_changes$is_basics == 1 &
+    mechanism_changes$ending_cents == 99,
+  na.rm = TRUE
+)
 writeLines(
   c(
     "Descriptive indicators of algorithmic-looking pricing patterns",
@@ -955,7 +1003,11 @@ writeLines(
     "Change times are first-detection timestamps; actual changes happened between scrapes.",
     "Timestamps are interpreted as Ontario Eastern Time (America/Toronto; EST/EDT as applicable).",
     "The pooled .99-ending share weights each detected change equally, so products with more changes contribute more.",
-    "Of Amazon Basics' 23 .99-ending changes, 21 came from the flashlight pair; interpret pooled shares cautiously.",
+    sprintf(
+      "Of Amazon Basics' %d .99-ending changes, %d came from the flashlight pair; interpret pooled shares cautiously.",
+      mechanism_brand_summary$endings_99[2],
+      flashlight_basics_99
+    ),
     "These comparisons are descriptive and cannot establish that pricing was algorithmic."
   ),
   file.path(output_dir, "mechanism_pricing_summary.txt")

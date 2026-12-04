@@ -1,0 +1,6 @@
+Analysis dataset summary
+Rows in cleaned input: 33,455
+Observation period: 2026-09-29 through 2026-11-30
+Pair IDs in cleaned input: 25
+Complete matched pairs used in models: 22
+Incomplete pair IDs excluded from matched models: necklaces, shirts, socks
