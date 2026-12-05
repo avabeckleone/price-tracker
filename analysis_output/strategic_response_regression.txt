@@ -2,29 +2,29 @@
                        Distributed Lag Response Model
 Dependent Var.:                                     y
                                                      
-x_L0                                  0.0580 (0.0467)
-x_L1                                 -0.0310 (0.0348)
-x_L2                                  0.0493 (0.0526)
-x_L3                                 -0.0349 (0.0276)
-x_L4                                  0.0286 (0.0301)
-x_L5                                 -0.0294 (0.0398)
-x_L0 x follower_is_ab                -0.0391 (0.0429)
-x_L1 x follower_is_ab                 0.0431 (0.0288)
-x_L2 x follower_is_ab                -0.0620 (0.0639)
-x_L3 x follower_is_ab                 0.0270 (0.0305)
-x_L4 x follower_is_ab                -0.0227 (0.0394)
-x_L5 x follower_is_ab                 0.0895 (0.0591)
+x_L0                                  0.0485 (0.0413)
+x_L1                                 -0.0302 (0.0303)
+x_L2                                  0.0309 (0.0490)
+x_L3                                 -0.0349 (0.0250)
+x_L4                                  0.0262 (0.0222)
+x_L5                                 -0.0157 (0.0360)
+x_L0 x follower_is_ab                -0.0317 (0.0378)
+x_L1 x follower_is_ab                 0.0380 (0.0266)
+x_L2 x follower_is_ab                -0.0532 (0.0622)
+x_L3 x follower_is_ab                 0.0257 (0.0276)
+x_L4 x follower_is_ab                -0.0311 (0.0236)
+x_L5 x follower_is_ab                 0.0575 (0.0442)
 Fixed-Effects:                       ----------------
 role_id                                           Yes
 day_str-follower_is_ab                            Yes
 ______________________               ________________
 S.E.: Clustered                           by: pair_id
-Observations                                    2,276
-R2                                            0.07402
-Within R2                                     0.00467
+Observations                                    2,496
+R2                                            0.07247
+Within R2                                     0.00325
 ---
 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Joint cross-brand response-profile test: F(6, 21) = 4.08, p = 0.007.
+Joint cross-brand response-profile test: F(6, 23) = 4.02, p = 0.007.
 The null is that all six Amazon Basics-by-lag interactions are zero.
 This compares observed price responses; it cannot establish whether pricing was automated.

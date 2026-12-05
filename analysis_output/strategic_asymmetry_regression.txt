@@ -2,41 +2,41 @@
                        Price Increase vs. Cut Response
 Dependent Var.:                                      y
                                                       
-xp_L0                                  0.1488 (0.1121)
-xp_L1                                 -0.0434 (0.0657)
-xp_L2                                  0.0035 (0.0883)
-xp_L3                                  0.0032 (0.0531)
-xp_L4                                 -0.0147 (0.0291)
-xp_L5                                 -0.0600 (0.0542)
-xn_L0                                 -0.0129 (0.0164)
-xn_L1                                 -0.0409 (0.0267)
-xn_L2                                 0.1209. (0.0642)
-xn_L3                                 -0.0580 (0.0394)
-xn_L4                                  0.0457 (0.0400)
-xn_L5                                  0.0144 (0.0366)
-xp_L0 x follower_is_ab                -0.1327 (0.1024)
-xp_L1 x follower_is_ab                 0.0491 (0.0620)
-xp_L2 x follower_is_ab                -0.0096 (0.0950)
-xp_L3 x follower_is_ab                -0.0288 (0.0751)
-xp_L4 x follower_is_ab                 0.0171 (0.0321)
-xp_L5 x follower_is_ab                 0.0641 (0.0558)
-xn_L0 x follower_is_ab                 0.0230 (0.0194)
-xn_L1 x follower_is_ab                 0.0433 (0.0299)
-xn_L2 x follower_is_ab                -0.1573 (0.0955)
-xn_L3 x follower_is_ab                 0.0585 (0.0394)
-xn_L4 x follower_is_ab                -0.0445 (0.0434)
-xn_L5 x follower_is_ab                 0.1022 (0.0677)
+xp_L0                                  0.1392 (0.1071)
+xp_L1                                 -0.0342 (0.0651)
+xp_L2                                 -0.0253 (0.0822)
+xp_L3                                 -0.0282 (0.0290)
+xp_L4                                  0.0042 (0.0204)
+xp_L5                                 -0.0320 (0.0498)
+xn_L0                                 -0.0134 (0.0155)
+xn_L1                                 -0.0377 (0.0225)
+xn_L2                                  0.1011 (0.0631)
+xn_L3                                 -0.0300 (0.0364)
+xn_L4                                  0.0214 (0.0372)
+xn_L5                                  0.0012 (0.0317)
+xp_L0 x follower_is_ab                -0.1198 (0.1002)
+xp_L1 x follower_is_ab                 0.0398 (0.0634)
+xp_L2 x follower_is_ab                 0.0175 (0.0883)
+xp_L3 x follower_is_ab                 0.0102 (0.0514)
+xp_L4 x follower_is_ab                -0.0013 (0.0233)
+xp_L5 x follower_is_ab                 0.0484 (0.0458)
+xn_L0 x follower_is_ab                 0.0243 (0.0205)
+xn_L1 x follower_is_ab                 0.0420 (0.0268)
+xn_L2 x follower_is_ab                -0.1458 (0.0916)
+xn_L3 x follower_is_ab                 0.0256 (0.0336)
+xn_L4 x follower_is_ab                -0.0372 (0.0405)
+xn_L5 x follower_is_ab                 0.0633 (0.0498)
 Fixed-Effects:                        ----------------
 role_id                                            Yes
 day_str-follower_is_ab                             Yes
 ______________________                ________________
 S.E.: Clustered                            by: pair_id
-Observations                                     2,276
-R2                                             0.07774
-Within R2                                      0.00866
+Observations                                     2,496
+R2                                             0.07455
+Within R2                                      0.00547
 ---
 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
-Joint cross-brand directional-response test: F(12, 21) = 24.93, p = 1.01e-09.
+Joint cross-brand directional-response test: F(12, 23) = 6.51, p = 6.54e-05.
 The null is that all twelve Amazon Basics-by-lag interactions for price increases and cuts are zero.
 This indicates different observed response profiles, not proof of algorithmic pricing.

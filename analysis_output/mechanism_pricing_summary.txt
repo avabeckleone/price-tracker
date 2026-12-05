@@ -1,8 +1,8 @@
 Descriptive indicators of algorithmic-looking pricing patterns
 
-Detected price changes: 537 (430 3P Twin; 107 Amazon Basics).
-Prices ending in .99: 3P Twin 74/430 (17.2%); Amazon Basics 34/107 (31.8%).
-Prices not ending in .99: 3P Twin 356/430 (82.8%); Amazon Basics 73/107 (68.2%).
+Detected price changes: 553 (444 3P Twin; 109 Amazon Basics).
+Prices ending in .99: 3P Twin 86/444 (19.4%); Amazon Basics 34/109 (31.2%).
+Prices not ending in .99: 3P Twin 358/444 (80.6%); Amazon Basics 75/109 (68.8%).
 Change times are first-detection timestamps; actual changes happened between scrapes.
 Timestamps are interpreted as Ontario Eastern Time (America/Toronto; EST/EDT as applicable).
 The pooled .99-ending share weights each detected change equally, so products with more changes contribute more.

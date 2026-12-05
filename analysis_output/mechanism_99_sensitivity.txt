@@ -1,26 +1,28 @@
 Leave-one-pair-out sensitivity: .99 ending share
 
 Omitted pair                       Gap (pp)    p-value
-Baby wipes                            -31.3      0.001
-Car cover                             -31.9      0.001
-Car escape hammer                     -27.9      0.002
-Diaper pail refills                   -32.0      0.001
-Disposable paper plates               -31.0      0.001
-Eyebrow tweezers                      -27.4      0.002
-Fabric shaver                         -30.0      0.002
-Golf balls                            -32.0      0.001
-Industrial scraper blades             -30.0      0.002
-Insulated sport bottle                -31.7      0.001
-Keyboard + mouse combo                -30.1      0.002
-Microfiber cleaning cloths            -28.4      0.002
-Permanent markers                     -29.3      0.002
-Picture frames                        -30.9      0.001
-Smart LED strip                       -25.8      0.001
-Staples                               -32.0      0.001
-Tactical flashlight                   -30.9      0.001
+Baby wipes                            -37.4      0.000
+Car cover                             -37.9      0.000
+Car escape hammer                     -34.3      0.001
+Diaper pail refills                   -38.0      0.000
+Disposable paper plates               -37.1      0.000
+Eyebrow tweezers                      -33.9      0.001
+Fabric shaver                         -36.2      0.000
+Golf balls                            -38.0      0.000
+Industrial scraper blades             -36.2      0.000
+Insulated sport bottle                -37.8      0.000
+Keyboard + mouse combo                -36.4      0.000
+Microfiber cleaning cloths            -34.8      0.001
+Permanent markers                     -35.6      0.000
+Picture frames                        -37.0      0.000
+Smart LED strip                       -32.5      0.000
+Staples                               -38.0      0.000
+Tactical flashlight                   -37.3      0.000
+Women's 3/4-sleeve shirts             -33.1      0.000
+Women's crew socks                    -33.2      0.000
 
-Across omissions, the Amazon Basics minus twin estimate ranged from -32.0 to -25.8 percentage points.
-The estimate remained negative in 17 of 17 omissions; p < .05 in 17 of 17 omissions.
-Omitting the flashlight pair: estimate = -30.9 percentage points (p = 0.001).
+Across omissions, the Amazon Basics minus twin estimate ranged from -38.0 to -32.5 percentage points.
+The estimate remained negative in 19 of 19 omissions; p < .05 in 19 of 19 omissions.
+Omitting the flashlight pair: estimate = -37.3 percentage points (p = 0.000).
 Each estimate reruns the same pair-fixed-effects OLS with standard errors clustered by pair, dropping one matched pair.
 These are sensitivity checks, not independent replications; category-specific sample sizes remain small.

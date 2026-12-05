@@ -1,24 +1,24 @@
 Call:
-coxph(formula = Surv(time, event) ~ follower_is_ab + trig_abs + 
-    trig_down + strata(pair_id), data = ev_df, ties = "efron", 
+coxph(formula = Surv(time, event) ~ follower_is_ab + trig_abs +
+    trig_down + strata(pair_id), data = ev_df, ties = "efron",
     cluster = pair_id)
 
-  n= 240, number of events= 77 
+  n= 263, number of events= 83
 
-                  coef exp(coef) se(coef) robust se      z Pr(>|z|)
-follower_is_ab -0.1738    0.8405   0.2785    0.3930 -0.442    0.658
-trig_abs        0.2495    1.2834   0.5026    0.3114  0.801    0.423
-trig_down       0.1297    1.1384   0.2368    0.3001  0.432    0.666
+                   coef exp(coef) se(coef) robust se      z Pr(>|z|)
+follower_is_ab -0.22320   0.79996  0.26662   0.39247 -0.569    0.570
+trig_abs       -0.07698   0.92591  0.52864   0.28592 -0.269    0.788
+trig_down       0.10153   1.10686  0.22838   0.27971  0.363    0.717
 
                exp(coef) exp(-coef) lower .95 upper .95
-follower_is_ab    0.8405     1.1898    0.3890     1.816
-trig_abs          1.2834     0.7792    0.6971     2.363
-trig_down         1.1384     0.8784    0.6323     2.050
+follower_is_ab    0.8000     1.2501    0.3707     1.726
+trig_abs          0.9259     1.0800    0.5287     1.622
+trig_down         1.1069     0.9035    0.6397     1.915
 
-Concordance= 0.518  (se = 0.113 )
-Likelihood ratio test= 0.94  on 3 df,   p=0.8
-Wald test            = 1.38  on 3 df,   p=0.7
-Score (logrank) test = 0.95  on 3 df,   p=0.8,   Robust = 1.49  p=0.7
+Concordance= 0.498  (se = 0.119 )
+Likelihood ratio test= 0.96  on 3 df,   p=0.8
+Wald test            = 0.84  on 3 df,   p=0.8
+Score (logrank) test = 0.98  on 3 df,   p=0.8,   Robust = 0.77  p=0.9
 
   (Note: the likelihood ratio and score tests assume independence of
      observations within a cluster, the Wald and robust score tests do not).

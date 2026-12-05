@@ -4,12 +4,12 @@ Category                                 Pairs   Twin .99 Basics .99     Gap pp
 Electronics, computers & office              4      52.0%       8.3%      -43.7
 Grocery & Whole foods market                 1      16.2%       0.0%      -16.2
 Toys, kids, baby, & STEM                     2       5.6%       0.0%       -5.6
-Clothing, shoes, & jewellery                 1      33.3%       0.0%      -33.3
+Clothing, shoes, & jewellery                 3      69.9%       0.0%      -69.9
 Beauty & Personal Care                       1      75.0%       0.0%      -75.0
 Sports & outdoors                            2       2.6%       0.0%       -2.6
 Automotive & Industrial                      3      34.3%       0.0%      -34.3
-Home, garden, pets, & tools                  3      66.6%      35.3%      -31.3
+Home, garden, pets, & tools                  3      65.2%      35.3%      -29.9
 
-Overall paired estimate: Amazon Basics' .99 share is 30.2 percentage points lower than its twin's (p = 0.001).
+Overall paired estimate: Amazon Basics' .99 share is 36.0 percentage points lower than its twin's (p = 0.000).
 Category shares are equal-weighted averages across matched pairs with at least one detected price change for each product.
 Category pair counts are small; these breakdowns are descriptive and are not separate significance tests.

@@ -2,14 +2,14 @@
                 Item Median Baseline Panel w/ Pair and Day FE
 Dependent Var.:     ln_unit_baseline         ln_unit_baseline
                                                              
-is_basics            0.0309 (0.0827)          0.0172 (0.0704)
+is_basics            0.0241 (0.0757)          0.0199 (0.0652)
 Fixed-Effects:      ----------------         ----------------
 pair_id                          Yes                      Yes
 time_bucket                       No                      Yes
 _______________     ________________         ________________
 S.E.: Clustered          by: pair_id              by: pair_id
-Observations                      44                   26,800
-R2                           0.98458                  0.97544
-Within R2                    0.00676                  0.00130
+Observations                      48                   29,289
+R2                           0.98457                  0.96328
+Within R2                    0.00448                  0.00125
 ---
 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

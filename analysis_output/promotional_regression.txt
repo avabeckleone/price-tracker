@@ -2,32 +2,32 @@
                     P(Sale) LPM   P(Sale) Logit        Depth (All)
 Dependent Var.:      is_on_sale      is_on_sale discount_depth_all
                                                                   
-is_basics       0.0110 (0.0824) 0.0775 (0.5825)    0.0010 (0.0163)
+is_basics       0.0250 (0.0761) 0.1736 (0.5355)    0.0049 (0.0152)
 Fixed-Effects:  --------------- --------------- ------------------
 pair_id                     Yes             Yes                Yes
 time_bucket                 Yes             Yes                Yes
 _______________ _______________ _______________ __________________
 Family                      OLS           Logit                OLS
 S.E.: Clustered     by: pair_id     by: pair_id        by: pair_id
-Observations             26,800          25,569             26,800
-Squared Cor.            0.32180         0.33318            0.31879
-Pseudo R2               0.29472         0.28949           -0.18746
-BIC                    25,759.9        24,096.3          -64,314.0
+Observations             29,289          28,058             29,289
+Squared Cor.            0.32719         0.34215            0.33340
+Pseudo R2               0.29542         0.29260           -0.20351
+BIC                    28,566.9        26,654.0          -69,361.7
 
                    m_depth_cond         m_episodes
                 Depth (On Sale) Episodes (Poisson)
 Dependent Var.:  discount_depth           episodes
                                                   
-is_basics       0.0100 (0.0233)   -0.1224 (0.2727)
+is_basics       0.0082 (0.0223)   -0.2316 (0.2425)
 Fixed-Effects:  ---------------   ----------------
 pair_id                     Yes                Yes
 time_bucket                 Yes                 No
 _______________ _______________   ________________
 Family                      OLS            Poisson
 S.E.: Clustered     by: pair_id        by: pair_id
-Observations              8,654                 42
-Squared Cor.            0.63602            0.47372
-Pseudo R2              -0.41082            0.17087
-BIC                   -29,283.4             205.59
+Observations              9,915                 46
+Squared Cor.            0.60687            0.52495
+Pseudo R2              -0.38004            0.18102
+BIC                   -32,831.7             229.21
 ---
 Signif. codes: 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

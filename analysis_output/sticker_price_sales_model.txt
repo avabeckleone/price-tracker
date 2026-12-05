@@ -1,9 +1,9 @@
 Sticker price versus promotional frequency
 
-Matched product pairs: 22.
+Matched product pairs: 24.
 Outcome: twin minus Amazon Basics sale frequency, in percentage points, computed over matched observed days (median matched days per pair: 60).
 Predictor: Amazon Basics baseline-price advantage, in 10-percentage-point increments; positive values mean Basics has a lower baseline price.
 Model: pair-level ordinary least squares with HC3 heteroskedasticity-robust standard errors.
-Estimated slope: 3.39 percentage points per 10-point baseline-price advantage (95% CI 0.81 to 5.97; p = 0.013; R-squared = 0.191).
+Estimated slope: 3.27 percentage points per 10-point baseline-price advantage (95% CI 0.78 to 5.76; p = 0.013; R-squared = 0.175).
 A positive slope is consistent with lower Basics sticker prices substituting for promotions; this observational association does not establish causality.
 Points are colored by category for description only; the model does not adjust for category because several categories contain very few pairs.
